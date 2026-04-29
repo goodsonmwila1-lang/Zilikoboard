@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZILIKO Credit Express — Virtual Advisory Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+  --blue:#0A3D8F;--bm:#1557C0;--bb:#2172E5;--blt:#4A90D9;--bp:#E8F0FB;
+  --bg:#F4F7FD;--wp:#FFFFFF;--wc:#F4F7FD;--brd:rgba(10,61,143,0.18);
+  --brd2:rgba(10,61,143,0.28);--brd3:rgba(33,114,229,0.5);
+  --wt:#0D1B3E;--wm:#3A4D72;--wd:#7A8DAA;--sl:#0D1B3E;
+  --wmb:#FFFFFF;--wi:#FAFBFF;--wg:#0BA360;--ws:#E4ECFA;
+  --sh1:2px 0 20px rgba(10,61,143,0.07);--sh2:0 4px 28px rgba(10,61,143,0.3);
+  --sh3:0 2px 10px rgba(10,61,143,0.05);--tog:rgba(255,255,255,0.13);
+}
+[data-theme="dark"]{
+  --blue:#2172E5;--bm:#4A90D9;--bb:#5BA3F5;--blt:#7BBCFF;--bp:rgba(33,114,229,0.13);
+  --bg:#08101E;--wp:#0D1829;--wc:#08101E;--brd:rgba(74,144,217,0.15);
+  --brd2:rgba(74,144,217,0.28);--brd3:rgba(91,163,245,0.5);
+  --wt:#E8F0FB;--wm:#9BB5D8;--wd:#5A7499;--sl:#C8DCFF;
+  --wmb:#111F36;--wi:#0D1829;--wg:#2EE88B;--ws:#162540;
+  --sh1:2px 0 20px rgba(0,0,0,0.4);--sh2:0 4px 28px rgba(0,0,0,0.5);
+  --sh3:0 2px 10px rgba(0,0,0,0.2);--tog:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;transition:background .3s,color .3s;}
+body{background:var(--bg);color:var(--wt);font-family:'Outfit',sans-serif;min-height:100vh;overflow:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--brd) 1px,transparent 1px),linear-gradient(90deg,var(--brd) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;z-index:0;opacity:.5;}
+
+/* HEADER */
+header{position:relative;z-index:20;background:linear-gradient(135deg,#0A3D8F 0%,#0D2E6B 60%,#071E4A 100%);border-bottom:3px solid var(--bb);padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh2);}
+.logo-area{display:flex;align-items:center;gap:14px;}
+.logo-zone{width:50px;height:50px;border:2px dashed rgba(255,255,255,.28);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;transition:all .2s;background:rgba(255,255,255,.06);flex-shrink:0;}
+.logo-zone:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.1);}
+.logo-zone img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;}
+.logo-ph{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;}
+.logo-ph span{font-size:18px;}
+.logo-ph small{font-size:7px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;}
+#logoIn{display:none;}
+.logo-text{line-height:1.15;}
+.logo-brand{display:block;font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;color:#fff;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 16px rgba(91,163,245,.3);}
+.logo-sub{font-size:8.5px;letter-spacing:.2em;color:rgba(255,255,255,.42);text-transform:uppercase;font-weight:400;margin-top:2px;display:block;}
+.hright{display:flex;align-items:center;gap:16px;}
+.htitle{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:500;font-style:italic;color:rgba(255,255,255,.45);}
+.hdiv{width:1px;height:26px;background:rgba(255,255,255,.12);}
+.badge{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.5);text-transform:uppercase;font-weight:500;}
+.ldot{width:7px;height:7px;border-radius:50%;background:#2EE88B;animation:pdot 2s infinite;box-shadow:0 0 5px rgba(46,232,139,.6);}
+@keyframes pdot{0%,100%{box-shadow:0 0 0 0 rgba(46,232,139,.4);}50%{box-shadow:0 0 0 6px rgba(46,232,139,0);}}
+.ttog{display:flex;align-items:center;gap:7px;background:var(--tog);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:4px 10px 4px 7px;cursor:pointer;transition:all .2s;user-select:none;}
+.ttog:hover{background:rgba(255,255,255,.18);}
+.ttrk{width:30px;height:16px;border-radius:8px;background:rgba(255,255,255,.18);position:relative;transition:background .3s;}
+[data-theme="dark"] .ttrk{background:rgba(33,114,229,.5);}
+.tthm{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .28s cubic-bezier(.34,1.4,.64,1);}
+[data-theme="dark"] .tthm{transform:translateX(14px);background:#5BA3F5;}
+.ticon{font-size:13px;line-height:1;}
+.tlbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.52);font-weight:500;}
+.offline-badge{display:flex;align-items:center;gap:5px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.35);border-radius:4px;padding:3px 9px;font-size:8.5px;color:#E8C96A;letter-spacing:.1em;text-transform:uppercase;font-weight:600;}
+
+/* LAYOUT */
+.layout{position:relative;z-index:5;display:grid;grid-template-columns:295px 1fr;height:calc(100vh - 72px);max-height:calc(100vh - 72px);}
+
+/* LEFT PANEL */
+.board-panel{border-right:1px solid var(--brd2);display:flex;flex-direction:column;overflow:hidden;background:var(--wp);box-shadow:var(--sh1);z-index:2;transition:background .3s;}
+.ph{padding:14px 16px 12px;background:linear-gradient(135deg,#0A3D8F,#0D2E6B);border-bottom:2px solid var(--bb);}
+.ph h2{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:#fff;letter-spacing:.1em;text-transform:uppercase;}
+.ph p{font-size:9.5px;color:rgba(255,255,255,.42);margin-top:2px;}
+.blist{flex:1;overflow-y:auto;padding:8px;}
+.blist::-webkit-scrollbar{width:3px;}
+.blist::-webkit-scrollbar-thumb{background:var(--ws);}
+.acard{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid transparent;border-radius:7px;cursor:pointer;transition:all .18s;position:relative;}
+.acard:hover{background:var(--bp);border-color:var(--brd);}
+.acard.on{background:var(--bp);border-color:var(--brd3);}
+.acard.on::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:3px;background:var(--bm);border-radius:0 2px 2px 0;}
+.avw{position:relative;flex-shrink:0;width:42px;height:42px;}
+.av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--brd2);background:var(--bp);overflow:hidden;transition:border-color .18s;}
+.acard.on .av{border-color:var(--bm);}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.avbtn{position:absolute;bottom:-1px;right:-1px;width:16px;height:16px;border-radius:50%;background:var(--bm);border:2px solid var(--wp);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:7px;color:#fff;opacity:0;transition:opacity .18s;z-index:2;}
+.avw:hover .avbtn{opacity:1;}
+.afi{display:none;}
+.ainfo{flex:1;min-width:0;}
+.aname{font-size:12px;font-weight:600;color:var(--wt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.arole{font-size:9.5px;color:var(--wd);margin-top:1px;}
+.atag{font-size:7.5px;letter-spacing:.09em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--bp);color:var(--bm);font-weight:700;flex-shrink:0;border:1px solid var(--brd);}
+
+/* RIGHT */
+.right-pane{display:flex;flex-direction:column;overflow:hidden;}
+.ahdrtop{border-bottom:1px solid var(--brd2);padding:16px 26px;display:flex;align-items:flex-start;gap:16px;background:var(--wp);flex-shrink:0;animation:fslide .3s ease;transition:background .3s;}
+@keyframes fslide{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+.bigavw{position:relative;flex-shrink:0;}
+.bigav{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid var(--blt);background:var(--bp);overflow:hidden;}
+.bigav img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.ondot{position:absolute;bottom:2px;right:2px;width:14px;height:14px;border-radius:50%;background:var(--wg);border:2.5px solid var(--wp);}
+.ameta h2{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--sl);line-height:1.1;}
+.atitle{font-size:10px;color:var(--bm);margin-top:3px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;}
+.abio{font-size:11.5px;color:var(--wm);margin-top:6px;line-height:1.65;max-width:540px;font-weight:300;}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.chip{font-size:9.5px;padding:2px 8px;border-radius:3px;border:1px solid var(--brd2);color:var(--wm);letter-spacing:.04em;font-weight:500;background:var(--bg);}
+
+/* CHAT */
+.chat-cont{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--wc);transition:background .3s;}
+.chat-msgs{flex:1;overflow-y:auto;padding:22px 26px;display:flex;flex-direction:column;gap:16px;}
+.chat-msgs::-webkit-scrollbar{width:4px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--ws);}
+
+/* INTRO */
+.intro-msg{text-align:center;padding:30px 18px;max-width:480px;margin:auto;}
+.intro-icon{font-size:40px;margin-bottom:12px;}
+.intro-msg h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--sl);margin-bottom:7px;}
+.intro-msg p{font-size:12.5px;color:var(--wm);line-height:1.65;font-weight:300;}
+.sqs{display:flex;flex-direction:column;gap:6px;margin-top:16px;}
+.sq{text-align:left;background:var(--wp);border:1px solid var(--brd2);border-radius:7px;color:var(--wm);font-family:'Outfit',sans-serif;font-size:12px;padding:10px 14px;cursor:pointer;transition:all .18s;}
+.sq:hover{background:var(--bp);border-color:var(--bb);color:var(--blue);transform:translateX(3px);}
+
+/* MESSAGES */
+.msg{display:flex;gap:11px;animation:msgin .28s ease;max-width:840px;}
+@keyframes msgin{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.mav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;border:1.5px solid var(--brd2);background:var(--bp);overflow:hidden;}
+.mav img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.msg.user .mav{background:var(--blue);border-color:var(--bm);color:#fff;font-size:12px;font-weight:700;font-family:'Cormorant Garamond',serif;}
+.mbody{flex:1;}
+.mmeta{display:flex;align-items:baseline;gap:7px;margin-bottom:5px;}
+.msg.user .mmeta{flex-direction:row-reverse;}
+.msender{font-size:11.5px;font-weight:700;color:var(--blue);}
+.msg.user .msender{color:var(--wd);}
+.mtime{font-size:9px;color:var(--wd);font-family:'JetBrains Mono',monospace;}
+.mbbl{background:var(--wmb);border:1px solid var(--brd2);border-radius:2px 10px 10px 10px;padding:13px 16px;font-size:13px;line-height:1.74;color:var(--wt);box-shadow:var(--sh3);transition:background .3s;}
+.msg.user .mbbl{background:linear-gradient(135deg,#0A3D8F,#1557C0);border-color:transparent;border-radius:10px 2px 10px 10px;color:#fff;box-shadow:0 3px 14px rgba(10,61,143,.25);}
+.mbbl strong{color:var(--bm);}
+.msg.user .mbbl strong{color:rgba(255,255,255,.88);}
+.mbbl p{margin-top:9px;}
+.mbbl p:first-child{margin-top:0;}
+
+/* TYPING */
+.typing-msg{display:flex;gap:11px;animation:msgin .28s ease;}
+.typing-bbl{background:var(--bp);border:1px solid var(--brd2);border-radius:2px 10px 10px 10px;padding:13px 18px;display:flex;align-items:center;gap:6px;}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--bm);animation:tdot 1.2s infinite;}
+.tdot:nth-child(2){animation-delay:.2s;}
+.tdot:nth-child(3){animation-delay:.4s;}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-6px);opacity:1;}}
+
+/* INPUT */
+.chat-input-area{border-top:1px solid var(--brd2);padding:12px 26px 14px;background:var(--wp);display:flex;align-items:flex-end;gap:11px;box-shadow:0 -2px 14px rgba(10,61,143,.06);transition:background .3s;}
+.iwrap{flex:1;background:var(--wi);border:1.5px solid var(--brd2);border-radius:9px;transition:border-color .18s,box-shadow .18s;}
+.iwrap:focus-within{border-color:var(--bb);box-shadow:0 0 0 3px rgba(33,114,229,.1);}
+#userInput{width:100%;background:transparent;border:none;outline:none;resize:none;color:var(--wt);font-family:'Outfit',sans-serif;font-size:13px;line-height:1.6;padding:11px 15px;min-height:48px;max-height:110px;font-weight:400;}
+#userInput::placeholder{color:var(--wd);}
+.sbtn{width:48px;height:48px;border-radius:9px;background:linear-gradient(135deg,#0A3D8F,#1557C0);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s;box-shadow:0 3px 12px rgba(10,61,143,.35);}
+.sbtn:hover{background:linear-gradient(135deg,#1557C0,#2172E5);transform:translateY(-1px);box-shadow:0 5px 18px rgba(33,114,229,.4);}
+.sbtn svg{width:18px;height:18px;fill:#fff;}
+.hint-row{margin-top:5px;font-size:10px;color:var(--wd);}
+.hint-row kbd{font-family:'JetBrains Mono',monospace;background:var(--bp);padding:1px 5px;border:1px solid var(--brd2);border-radius:3px;font-size:8.5px;}
+*{scrollbar-width:thin;scrollbar-color:var(--ws) transparent;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-zone" id="logoZone" onclick="document.getElementById('logoIn').click()" title="Upload logo">
+      <div class="logo-ph" id="logoPh"><span>🏢</span><small>Logo</small></div>
+    </div>
+    <input type="file" id="logoIn" accept="image/*" onchange="uploadLogo(event)">
+    <div class="logo-text">
+      <span class="logo-brand">ZILIKO Credit Express</span>
+      <span class="logo-sub">Virtual Advisory Board &mdash; Executive Boardroom</span>
+    </div>
+  </div>
+  <div class="hright">
+    <div class="htitle">Strategic Advisory Council</div>
+    <div class="hdiv"></div>
+    <div class="offline-badge">⚡ Offline Mode</div>
+    <div class="hdiv"></div>
+    <div class="ttog" onclick="toggleTheme()">
+      <span class="ticon" id="tIcon">🌙</span>
+      <div class="ttrk"><div class="tthm"></div></div>
+      <span class="tlbl" id="tLbl">Dark</span>
+    </div>
+    <div class="hdiv"></div>
+    <div class="badge"><div class="ldot"></div>Session Active</div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="board-panel">
+    <div class="ph"><h2>Board of Advisors</h2><p>7 world-class experts &nbsp;·&nbsp; Hover avatar to upload photo</p></div>
+    <div class="blist" id="boardList"></div>
+  </aside>
+  <div class="right-pane">
+    <div class="ahdrtop" id="activeHeader"></div>
+    <div class="chat-cont">
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="chat-input-area">
+        <div style="flex:1">
+          <div class="iwrap">
+            <textarea id="userInput" rows="1" placeholder="Ask your board advisor anything about ZILIKO, MFI strategy, growth, leadership…"></textarea>
+          </div>
+          <div class="hint-row"><kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> for new line</div>
+        </div>
+        <button class="sbtn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── THEME ──
+let theme = 'light';
+function toggleTheme(){
+  theme = theme==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('tIcon').textContent = theme==='dark'?'☀️':'🌙';
+  document.getElementById('tLbl').textContent = theme==='dark'?'Light':'Dark';
+}
+
+// ── LOGO ──
+function uploadLogo(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=ev=>{
+    document.getElementById('logoPh').style.display='none';
+    let img=document.getElementById('logoZone').querySelector('img');
+    if(!img){img=document.createElement('img');document.getElementById('logoZone').appendChild(img);}
+    img.src=ev.target.result;
+  }; r.readAsDataURL(f);
+}
+
+// ── PHOTOS ──
+const photos={};
+function triggerUpload(id){event.stopPropagation();document.getElementById('afi_'+id).click();}
+function handlePhoto(e,id){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=ev=>{
+    photos[id]=ev.target.result; renderList();
+    if(activeAdvisor.id===id) renderHeader();
+  }; r.readAsDataURL(f);
+}
+function avHtml(a){
+  const p=photos[a.id];
+  return p?`<img src="${p}" alt="${a.name}">`:(a.emoji||'👤');
+}
+
+// ══════════════════════════════════════════════════════
+// KNOWLEDGE BASE — Rich pre-written expert responses
+// ══════════════════════════════════════════════════════
+const KB = {
+
+akinwumi: [
+  { keys:['fund','capital','money','invest','finance','dfis','dfi','ifc','afdb','fsd','donor','grant','borrow','loan capital','raise'],
+    r:`**ZILIKO must build a deliberate capital ladder, Mwila.** You cannot build a world-class MFI on expensive commercial debt alone — you need a blended capital structure that combines patient capital at the base with commercial funding layered on top as you prove performance.\n\nAt your stage, your first targets should be **development finance institutions (DFIs)**. FSD Zambia and FSD Africa are your closest entry points — they fund Zambian MFIs at concessional rates and provide technical assistance alongside capital. UNCDF's MicroLead program specifically supports MFIs expanding deposit and credit services in Southern Africa. The **African Development Bank's Affirmative Finance Action for Women in Africa (AFAWA)** is another powerful door if ZILIKO serves women borrowers.\n\n**IFC (World Bank Group)** is the holy grail for MFIs at scale. They provide both debt and equity, but they require audited financials, minimum portfolio size (usually $2–5M), and strong governance. Begin building that relationship now by attending IFC forums — they invest in relationships before they invest in institutions.\n\nFor near-term funding, explore **impact investors** like Oikocredit, responsAbility, and Triodos Investment Management — all three actively fund African MFIs and have lower ticket sizes than IFC. The **USAID Development Credit Authority (DCA)** provides loan guarantees that de-risk your portfolio for local commercial banks like Zanaco and Stanbic, making them more willing to lend to ZILIKO at lower rates.\n\nMwila, what is ZILIKO's current portfolio size, and do you have audited financial statements for the last 2 years? Those two factors will determine which doors open first.` },
+
+  { keys:['expand','grow','province','scale','national','africa','regional','beyond','zambia','copperbelt','lusaka','southern','eastern','northern','western'],
+    r:`**The province expansion strategy will make or break ZILIKO, Mwila.** Most MFIs that failed did so not because their home market rejected them, but because they scaled geographically before their operational systems could handle it.\n\n**My recommended sequence:** Dominate Lusaka first — build your PAR below 3%, your OSS above 120%, and your branch-level systems so tight that any branch can be replicated. Only then move to Province 2. The Copperbelt (Kitwe/Ndola) is the natural second market — high urban density, mining-sector employees, SMEs hungry for working capital. Province 3 should be Southern Province (Livingstone corridor — tourism economy, cross-border trade finance opportunity).\n\nFor each new province, the **hub-and-spoke model** works best at your stage: one full branch hub with 3–5 satellite field offices. This keeps fixed costs low while maximizing coverage. Your Firebase real-time system is actually a significant advantage here — most Zambian MFIs still run on paper and spreadsheets, so ZILIKO's real-time data capability is a genuine competitive differentiator for attracting DFI investment.\n\n**Pan-African ambition** is exactly right — but sequence matters. ZILIKO Zambia must become profitable and institutionally strong before you register in a second country. Zimbabwe, Malawi, and Mozambique all present opportunities, but each requires fresh regulatory capital and local partnerships.\n\nWhat does your current Lusaka branch network look like, and what is your monthly loan disbursement volume? That tells me how close you are to provincial expansion readiness.` },
+
+  { keys:['structure','governance','board','institution','build','establish','register','regulatory','boz','bank of zambia','license'],
+    r:`**Institutional architecture is where lasting MFIs are built, Mwila.** The Bank of Zambia's regulatory framework for MFIs (under the Banking and Financial Services Act) requires careful navigation, and how you structure ZILIKO now will determine your funding ceiling for the next decade.\n\nZILIKO should be aiming for **Tier 2 or Tier 3 MFI status** under BoZ classification — this unlocks deposit-taking and broader product offerings. If you are currently operating as a money lender, the upgrade pathway is: strengthen governance → build audited financials → apply for full MFI license → begin deposit mobilization.\n\n**Your board composition is critical.** You need: a banker or former BoZ official (for regulatory credibility), a development finance specialist (for DFI relationships), a technology expert (given your digital infrastructure), an independent risk professional, and a community representative. Board diversity — including women in leadership — significantly improves your DFI funding prospects.\n\n**Policies you must have in place before approaching any serious funder:** Credit policy, client protection policy, AML/KYC policy, data protection policy, and a strategic plan with 3-year financial projections. These are table stakes for any DFI due diligence.\n\nThe strongest MFIs in Africa — Equity Bank (Kenya), NMB (Tanzania), LAPO (Nigeria) — all started exactly where ZILIKO is and built their institutional architecture methodically. What is ZILIKO's current legal registration status with BoZ?` },
+
+  { keys:['strategy','plan','vision','mission','compete','market','position','brand','differentiat'],
+    r:`**ZILIKO's strategic positioning must be razor sharp, Mwila.** In Zambia's increasingly competitive financial services market — with mobile money from MTN and Airtel, digital lenders like Zamcash, and bank downscaling — ZILIKO cannot compete on price alone. You must own a specific positioning.\n\n**My recommendation: position ZILIKO as the "MFI that builds businesses, not just loans."** This means bundling financial literacy, business mentorship, and progressive credit products alongside your core lending. This model — pioneered by institutions like BancoSol in Bolivia and BRAC in Bangladesh — creates client loyalty that purely transactional MFIs cannot match.\n\nYour **technology infrastructure is a strategic asset** most Zambian MFIs don't have. Use it aggressively — real-time loan tracking, digital client onboarding, mobile repayment. Market this to clients ("Borrow from ZILIKO, manage your loan from your phone") and to investors ("We are a fintech-enabled MFI with real-time portfolio visibility").\n\nFor brand building: partner with Zambia's Chamber of Small and Medium Business Associations (CSME), Women in Business Zambia, and the Lusaka City Market traders. Become visible in the ecosystems where your clients live and work. The MFIs that became household names in Africa did so through community embedding, not advertising spend.\n\nWhat specific client segment is ZILIKO's primary focus — micro-entrepreneurs, smallholder farmers, salaried workers, or women-led businesses?` }
+],
+
+mo: [
+  { keys:['govern','board','structure','accountability','transparent','compliance','policy','ethics','corrupt','integrity','legal'],
+    r:`**Let me be direct with you, Mwila — governance is not a box-ticking exercise. It is the foundation of everything.** The MFIs that collapsed across Africa — and there have been many — didn't fail because of bad loans. They failed because the founders thought governance was for someone else.\n\nYour board must be genuinely independent. I am serious about this. If every board member is your friend, your family member, or someone who will not challenge you, you have a committee, not a board. You need people who will look you in the eye and tell you when you are wrong. That is the only kind of board that protects the institution.\n\n**The three non-negotiables I demand from any institution I advise:** First, segregation of duties — the person who approves loans cannot be the person who disburses funds. Second, external audit — annual, by a credible firm, no exceptions. Third, whistle-blower protection — your staff must be able to report misconduct without fear of losing their jobs. These three things alone will separate ZILIKO from 80% of Zambian MFIs.\n\nI built Celtel across 14 African countries. The single biggest lesson: the markets that rewarded us most were the ones where we had the strongest local governance frameworks. Investors, regulators, and clients all trust institutions with visible accountability structures.\n\n**Practical next step:** Draft a Board Charter, a Code of Conduct, and a Conflicts of Interest Policy this month. Have a lawyer review them. These documents cost you almost nothing and they signal institutional seriousness to every stakeholder. Are you prepared to have a board that can overrule you?` },
+
+  { keys:['risk','threat','danger','challenge','problem','mistake','fail','competition','competitor'],
+    r:`**You want me to name the risks you are probably not seeing? Fine. Let me give you the uncomfortable truth.**\n\nThe **biggest risk at your stage is founder dependency.** If ZILIKO cannot operate for two weeks without you making decisions, you do not have a business — you have a job. Every operational process, credit decision framework, and client relationship that lives only in your head is a risk. Document everything. Build systems that run without you.\n\n**Second risk: growing the portfolio faster than your collection capacity.** I have watched too many African MFIs chase disbursement targets and wake up six months later with a PAR above 15%. Loan officers who are incentivized only on disbursements will approve bad loans. Incentivize them on portfolio quality — repayment rates, client retention — not just new loans issued.\n\n**Third risk: regulatory surprise.** The Bank of Zambia has tightened MFI regulations three times in the last decade. If you are not in regular dialogue with your BoZ relationship officer, you will be blindsided by a policy change that you could have anticipated and prepared for. Build that relationship now, before you need it.\n\n**Fourth risk: staff poaching.** Your trained loan officers are valuable. Other MFIs, banks, and mobile money operators will hire them away. Build a compensation structure and career path that makes staying at ZILIKO more attractive than leaving.\n\nWhich of these four risks keeps you up at night the most? And which one have you done the least about?` },
+
+  { keys:['brand','trust','reputation','name','market','customer','client','retention','loyalty'],
+    r:`**Brand in financial services is built on one thing: trust. And trust is built on one thing: consistent delivery of promises.** Every time ZILIKO says it will disburse in 48 hours and delivers in 72, you erode your brand. Every time a loan officer treats a client with disrespect, you lose five potential clients through that person's network.\n\nI will tell you what I told my Celtel team in Zambia: the product is not the phone call. The product is the experience of being served. Your clients are not just buying credit — they are buying the feeling of being taken seriously as a business person, of being treated with dignity, of accessing a financial system that has historically excluded people who look like them.\n\n**Practical brand-building moves for ZILIKO right now:** Name a "Client of the Month" — profile a successful ZILIKO borrower on social media and in your branches every month. It costs nothing and generates word-of-mouth referrals. Partner with one major Lusaka market — Soweto Market, City Market — and become the official financial partner. Put your brand where your clients are, not in expensive office signage.\n\nThe MFIs with the strongest brands in Africa — Equity Bank, BRAC, Grameen — are known because their clients talked about them. Make ZILIKO the MFI that people are proud to say they bank with. Is your customer service and complaint resolution process strong enough to support the brand you want to build?` },
+
+  { keys:['scale','grow','expand','hire','team','staff','people','officer','branch','operations'],
+    r:`**Scaling is where institutions either become great or collapse spectacularly. There is very little middle ground.** I have watched both outcomes many times across Africa.\n\nThe discipline of scaling is this: **never add the next unit of capacity until the current unit is fully functional.** Before you open Province 2, Province 1 must be profitable, well-staffed, and operationally independent. Before you hire a 50th loan officer, your 49 existing loan officers must have clear performance frameworks, supervision structures, and career paths.\n\nFor people specifically — this is Africa, and talent is both your greatest asset and your greatest operational risk. Build a culture so strong that people choose ZILIKO over competitors not just for salary but for growth, purpose, and pride. Give your best loan officers a title: "Senior Credit Officer." Give them a pathway to "Branch Manager." People stay where they see a future.\n\n**The governance of scaling:** At every new stage of growth, re-examine your management structure. What works with 20 staff breaks at 60. What works with 3 branches breaks at 10. You need to be constantly reorganizing ahead of growth, not reacting to chaos after it arrives.\n\nMwila, how many staff does ZILIKO currently have, and do you have a documented organizational structure with clear reporting lines?` }
+],
+
+grameen: [
+  { keys:['group','individual','lending','model','product','loan','credit','type','methodology','borrow'],
+    r:`**The lending methodology decision is the most consequential product decision you will make for ZILIKO, Mwila.** It determines your cost structure, your client profile, your PAR management approach, and ultimately your social impact model.\n\n**Group lending (solidarity/Grameen model):** Works best for micro-entrepreneurs with no formal collateral — market traders, small vendors, women-led micro-businesses. The group acts as social collateral — peer pressure and mutual accountability maintain repayment discipline. Typical loan sizes: ZMW 500–5,000 for first cycle. Operating cost per loan is lower because you process many clients in one group meeting. **Best for ZILIKO if:** You serve the very bottom of the income pyramid, particularly women, in peri-urban or rural settings.\n\n**Individual lending:** Best for slightly larger SMEs with some business history and identifiable cash flows. Loan sizes ZMW 5,000–100,000+. Requires more robust credit assessment — cash flow analysis, business inspection, character reference. Higher operating cost per loan but larger ticket sizes can compensate. **Best for ZILIKO if:** You serve established micro-enterprises, salaried workers, or small businesses.\n\n**My recommendation for ZILIKO at your stage:** A **hybrid model** — group lending as your entry-level product for new-to-credit clients, with a pathway to individual loans after 2–3 cycles of good repayment. This is exactly the model that Grameen Bank, BRAC, and most successful African MFIs evolved toward. It builds your client base at the bottom while developing your higher-value SME portfolio over time.\n\nWhat is the average loan size and repayment period ZILIKO currently offers, and what percentage of your clients are first-time borrowers?` },
+
+  { keys:['par','portfolio','risk','repay','repayment','collection','default','arrear','npl','quality','delinquen'],
+    r:`**Portfolio quality is the single most important operational metric for ZILIKO's survival and growth, Mwila.** Let me give you the framework I use to assess MFI health.\n\n**The key ratios you must track weekly:**\n- **PAR30** (Portfolio at Risk > 30 days): Your absolute priority metric. Industry benchmark for healthy MFIs: below 5%. Below 3% is excellent. Above 10% is a crisis that will spook every potential investor and funder.\n- **PAR1** (Portfolio at Risk > 1 day): Your early warning system. If PAR1 is rising, PAR30 will follow in 30 days. Act on PAR1 immediately.\n- **Write-off ratio**: Should be below 2% annually for a healthy portfolio.\n- **Repayment rate**: Target above 95% for group loans, above 90% for individual loans.\n\n**The four drivers of PAR deterioration at growing MFIs:** (1) Loan officers approving loans they know are weak to hit disbursement targets. (2) Over-indebtedness — clients borrowing from multiple MFIs simultaneously. (3) Seasonal cash flow disruption for agricultural clients. (4) Weak follow-up on first missed payments — the first 7 days after a missed payment are when recovery is easiest.\n\n**ZILIKO's PAR management system must include:** Daily PAR reports to branch managers, a 24-hour follow-up protocol for any missed payment, and a credit committee (not just one loan officer) reviewing loans above a certain threshold.\n\nWhat is ZILIKO's current PAR30 ratio, and how frequently do you generate portfolio quality reports?` },
+
+  { keys:['impact','social','measure','report','women','empowerment','community','poverty','outcome','beneficiar'],
+    r:`**Social performance management is what separates mission-driven MFIs from moneylenders with a good story, Mwila.** This is not just about ethics — it is about accessing the best capital. Every DFI and impact investor will ask: how do you measure your impact beyond repayment rates?\n\n**The framework I recommend is the Universal Standards for Social Performance Management (USSPM)**, developed by the Social Performance Task Force (SPTF). It covers six dimensions: client protection, financial inclusion, fair treatment, privacy, responsible pricing, and client voice. Getting certified against these standards opens doors to impact investors who specifically require this.\n\n**For ZILIKO specifically, track these impact indicators at client level:**\n- Household income change at 6 months and 12 months post-loan\n- Number of jobs created by ZILIKO-financed businesses\n- Percentage of women clients (target: 60%+)\n- Client dropout rate (high dropout signals client dissatisfaction or over-indebtedness)\n- Net Promoter Score: "Would you recommend ZILIKO to a friend?"\n\n**The business case for impact measurement:** When ZILIKO can walk into an IFC or FSD Africa meeting and show that 73% of your clients increased household income after their first loan cycle, you are no longer just another Zambian MFI asking for money. You are a proven impact vehicle that delivers returns — social and financial. That changes every negotiation.\n\nDoes ZILIKO currently conduct any client surveys or exit interviews? That is the starting point for building your impact measurement system.` },
+
+  { keys:['interest','rate','price','fee','charge','cost','pricing','responsible','afford','client protect'],
+    r:`**Responsible pricing is not just an ethical obligation — it is a strategic imperative for ZILIKO's long-term viability.** MFIs that charge exploitative rates eventually face client defection, regulatory crackdown, or reputational collapse. I have seen this happen across Asia and Africa.\n\n**The principles of responsible MFI pricing:**\n1. **Cover your costs** — your interest rate must cover cost of funds, operating expenses, provisions for loan losses, and a reasonable return for sustainability. Use the MFTransparency pricing tool to calculate your true cost-covering rate.\n2. **Don't extract** — there is a difference between a rate that covers costs and a rate that maximizes extraction from vulnerable clients. If your effective APR exceeds 80%, you need to examine whether you are serving clients or exploiting them.\n3. **Transparent pricing** — clients must understand the total cost of their loan before signing. Hidden fees, insurance charges, and compulsory savings requirements that are not fully disclosed are client protection violations.\n\n**For Zambia specifically:** The Bank of Zambia has moved toward interest rate caps for certain lending categories. Stay ahead of this by pricing responsibly before regulation forces you to. The MFIs that positioned themselves as "responsible lenders" before rate caps arrived gained market share from competitors who had to restructure their entire business model.\n\nWhat is ZILIKO's current effective APR on your core loan product, and how is it communicated to clients at loan disbursement?` }
+],
+
+patrice: [
+  { keys:['investor','invest','raise','capital','fund','equity','debt','share','valuat','pitch','term sheet','due diligence'],
+    r:`**Let me tell you how investors think, Mwila — because understanding their psychology changes everything about how you approach them.**\n\nInvestors in African MFIs are not philanthropists. Even impact investors need to justify their returns to their own boards. They are asking three questions when they look at ZILIKO: (1) Is this team capable of executing? (2) Is this market big enough? (3) Can I get my money back — with a return?\n\n**The investors you should be targeting right now, in order of accessibility:**\n\n**Tier 1 (most accessible):** Impact debt investors — Oikocredit, responsAbility Investments, Triple Jump, Triodos Investment Management. These institutions actively lend to African MFIs. They typically need: 2 years of audited financials, PAR30 below 10%, minimum portfolio of $500K–$1M. Loan sizes typically $250K–$2M at concessional rates.\n\n**Tier 2 (medium accessibility):** DFIs with smaller windows — PROPARCO (French DFI), DEG (German DFI), FMO (Dutch DFI). These take longer (6–18 months of relationship building) but provide larger amounts and can open doors to commercial funding.\n\n**Tier 3 (build toward):** IFC, AfDB private sector window, equity investors. These require institutional maturity — 3+ years of audited financials, strong governance, and usually a track record of Tier 1 funding.\n\n**Your immediate action:** Build your Investment Memorandum — a professional document covering ZILIKO's history, management team, market opportunity, financial projections, social impact data, and capital ask. This is your pitch document. It should be so compelling that an investor who reads it wants to call you within 24 hours.\n\nWhat is ZILIKO's current loan portfolio size, and do you have audited financial statements prepared?` },
+
+  { keys:['equity','share','ownership','dilut','partner','structure','valuation','percent'],
+    r:`**The equity vs. debt decision is one of the most consequential choices you will make for ZILIKO's future, Mwila. Make it deliberately, not out of desperation.**\n\n**Debt (loans to ZILIKO):** You borrow money at an agreed rate, repay it over 2–5 years, and maintain full ownership. This is the right first step for most MFIs. It preserves your control and keeps your upside. The downside: it adds to your liabilities and requires regular repayment regardless of performance.\n\n**Equity (investors buying shares in ZILIKO):** An investor buys a percentage of ZILIKO in exchange for capital. No fixed repayment schedule — the investor profits when ZILIKO profits or when shares are sold. The upside: strengthens your balance sheet and attracts investors who want to see ZILIKO succeed long-term. The downside: you give up ownership and decision-making power proportional to the equity sold.\n\n**My strong advice for ZILIKO at your current stage:** Start with debt. Build 2–3 years of clean financial performance. Then consider equity from a strategic investor who brings not just capital but networks, governance expertise, and credibility — a DFI or specialist impact fund.\n\n**Valuation reality check:** At your early stage, your valuation will be based primarily on your loan portfolio quality, growth trajectory, and management team quality — not revenue multiples. Don't over-negotiate valuation at the expense of getting the right investor. The wrong investor at a great valuation is worth less than the right investor at a fair valuation.\n\nAre you currently seeking equity, debt, or are you open to both depending on the terms?` },
+
+  { keys:['money','profit','revenue','income','financial','cost','expense','sustainability','break even','oss','roi'],
+    r:`**Financial sustainability is not a destination — it is a discipline you build from Day 1, Mwila.** Let me give you the framework I use to evaluate whether an MFI is truly viable.\n\n**The key financial ratios every serious MFI tracks:**\n- **Operational Self-Sufficiency (OSS):** Total revenue divided by total operating expenses. OSS above 100% means ZILIKO covers its own costs. OSS above 120% means you are building retained earnings for growth. This is your primary sustainability indicator.\n- **Return on Assets (ROA):** Net income divided by average total assets. Industry benchmark: 1–3% for financially healthy MFIs.\n- **Return on Equity (ROE):** Net income divided by average equity. Should be above your cost of capital.\n- **Operating Expense Ratio (OER):** Operating expenses divided by average gross loan portfolio. Benchmark below 25% for efficient MFIs. High OER means your operations are too costly relative to the portfolio you manage.\n\n**The path to financial sustainability for ZILIKO:**\n1. Grow portfolio volume — more loans outstanding means more interest income to cover fixed costs\n2. Control PAR — every bad loan costs you the principal plus the opportunity cost of that capital\n3. Manage operating costs — especially staff costs, which are typically 60–70% of MFI operating expenses\n4. Diversify revenue — loan fees, insurance commissions, financial literacy training fees\n\nWhat is ZILIKO's current OSS ratio, and what is the monthly loan portfolio outstanding?` },
+
+  { keys:['mindset','think','big','billion','ambition','dream','future','success','great','world class'],
+    r:`**Mwila, let me tell you something I believe deeply: the size of your institution will never exceed the size of your thinking.** When I started in mining, people told me the industry was too established for a black entrepreneur to build anything significant. I didn't accept that framing, and I refused to operate within the limits others defined for me.\n\nZILIKO has the potential to become one of the defining financial institutions of Southern Africa. Not a good MFI. A defining institution. But that outcome requires you to think and act at that level now — not when you arrive there.\n\n**What world-class thinking looks like in practice:**\n- You build your governance structures as if IFC is doing due diligence tomorrow — because eventually they will be.\n- You hire people who are smarter than you in their domain and give them authority to perform.\n- You invest in your technology infrastructure (which you are already doing with your Firebase system) as if you have 100,000 clients — because scaling systems after the clients arrive is 10x harder.\n- You treat every client interaction as if it is being evaluated by the world's best MFI standards — because your reputation is built one interaction at a time.\n\nThe difference between a good business and a great institution is that a great institution outlives its founder. Build ZILIKO so that 20 years from now, it is serving millions of Zambians regardless of whether you are still running it day-to-day.\n\nWhat is the boldest version of ZILIKO you can imagine in 10 years? Describe it to me — and let's work backwards from there.` }
+],
+
+ops: [
+  { keys:['field officer','loan officer','staff','team','hire','recruit','train','incentiv','manage','supervise','performance'],
+    r:`**Your field officers are ZILIKO's most critical asset and your biggest operational risk at the same time, Mwila.** Get this right and your portfolio grows cleanly. Get it wrong and your PAR explodes and your reputation collapses.\n\n**The field officer profile you want:** Hire for character first, technical skill second. You can train someone to assess cash flows — you cannot train someone to be honest when handling client money. Look for candidates with: genuine connection to the communities they will serve, strong interpersonal skills, basic numeracy, and a track record of accountability in previous roles.\n\n**Training that actually works:** Don't just classroom-train your loan officers. Put them in the field with your best performer for 30 days before giving them their own portfolio. Learning by doing, supervised, is 10x more effective than any manual.\n\n**Incentive structure that builds portfolio quality:**\n- Base salary: competitive with local MFI and NGO rates (research Zambia MFI salary benchmarks through AMIZ — Association of Microfinance Institutions of Zambia)\n- Performance bonus: 40% based on portfolio quality (PAR), 40% on client retention, 20% on new client acquisition. This structure ensures officers care about repayment, not just disbursement.\n- Career ladder: Loan Officer → Senior Loan Officer → Team Leader → Branch Manager. Make advancement criteria explicit and achievable within 2–3 years.\n\n**Daily management rhythm:** Morning meeting (15 mins, review yesterday's collections, identify at-risk clients, assign follow-up tasks). Weekly PAR review with each officer. Monthly one-on-one performance conversation.\n\nHow many loan officers does ZILIKO currently have, and what does your current incentive structure look like?` },
+
+  { keys:['branch','office','open','location','province','expand','setup','network','satellite'],
+    r:`**Branch expansion is where operational discipline meets strategic ambition, Mwila.** Most MFIs that I have worked with expand too fast and pay the price in portfolio quality and management attention.\n\n**The branch readiness checklist before opening a new location:**\n1. Is the existing portfolio in the current location PAR30 below 5%? If not, fix it before expanding.\n2. Do you have a branch manager identified and trained — someone who has run a portfolio, not just a loan officer?\n3. Do you have your operational playbook documented — lending policies, credit assessment criteria, collections protocols — so the new branch runs the same way as the original?\n4. Do you have IT infrastructure ready — your Firebase system should be set up and tested before the first client walks in.\n5. Have you done a market assessment of the new location — client density, competition, transport corridors, economic activity?\n\n**The hub-and-spoke model for provincial expansion:** Your first branch in a new province is the hub — full staffing, IT infrastructure, physical presence. Then you deploy 2–3 satellite officers who operate from motorbikes or public transport, meeting clients in the field, and reporting back to the hub branch. This keeps your fixed costs dramatically lower in the early months of a new province.\n\n**Timeline for new branch break-even:** Typically 6–9 months for an MFI with proven methodology and good local market knowledge. Budget for 9 months of operating losses in any new location before expecting it to contribute positively.\n\nWhich province is ZILIKO targeting for expansion next, and what market research have you done on that location?` },
+
+  { keys:['kpi','metric','track','dashboard','report','monitor','data','measure','performance','indicator'],
+    r:`**The metrics you track determine the behavior of your entire organization, Mwila.** What gets measured gets managed — and what gets rewarded gets repeated.\n\n**Branch Manager daily dashboard (non-negotiables):**\n- PAR1, PAR7, PAR30 — daily, by loan officer\n- Collections target vs. actual for the day\n- New disbursements vs. daily target\n- Active client count vs. last week\n- Number of clients with missed payments — who followed up and what was the outcome\n\n**Weekly management review:**\n- Portfolio outstanding by product type\n- Client dropout/exit analysis (why are clients leaving?)\n- Loan officer performance ranking (transparent, shared with the team)\n- Operating expense review vs. budget\n\n**Monthly strategic review (for you, Mwila, as CEO):**\n- OSS ratio trend\n- PAR30 trend across all branches\n- Client satisfaction proxy (complaints received, referral rate)\n- Staff retention rate\n- Portfolio growth vs. plan\n\n**Your Firebase real-time dashboard is a significant advantage here.** Most Zambian MFIs are looking at weekly or monthly paper reports. If ZILIKO can give you real-time portfolio data, you can catch emerging problems in hours, not weeks. Build your reporting structure around that capability — it is a genuine competitive advantage.\n\nDo you currently have a unified management dashboard, or are branch reports compiled manually into spreadsheets?` },
+
+  { keys:['client','customer','service','satisfaction','complain','protect','treat','dignit','onboard','welcome'],
+    r:`**How ZILIKO treats its clients on Day 1 determines whether they come back for Loan 2, 3, and 10 — and whether they bring their friends.** Client experience is your primary growth engine in a relationship-based business like MFI.\n\n**The client journey at ZILIKO must be intentionally designed:**\n\n*Acquisition:* How does a new client find out about ZILIKO? Word of mouth from existing clients is your most powerful and cheapest acquisition channel. Build a formal referral program — existing clients who refer a new borrower get a small interest rate discount on their next loan cycle.\n\n*Onboarding:* The first interaction sets the tone for the entire relationship. Loan officers must be trained to explain the loan terms clearly, in simple Nyanja or Bemba if needed, not just formal English. The client must leave understanding exactly what they borrowed, what they will repay, when, and what happens if they miss a payment.\n\n*Loan utilization:* For clients who are first-time borrowers, a brief business advisory visit 2–4 weeks after disbursement dramatically improves repayment rates and client success. The loan officer checks in: "How is the business going? Are you on track for your first repayment?" This is not surveillance — it is mentorship.\n\n*Exit and renewal:* When a client completes a loan cycle, the renewal conversation should happen before the last repayment. "Mrs. Mwansa, you have been outstanding. For your next cycle, ZILIKO can offer you 150% of your current loan amount." Client graduation and progressive lending is how you build lifetime client value.\n\nWhat is ZILIKO's current client retention rate between loan cycles?` }
+],
+
+tech: [
+  { keys:['mobile money','mtn','airtel','momo','payment','disburse','repay','collect','transfer','digital','wallet','zicta'],
+    r:`**Mobile money integration is the single most important technology decision for ZILIKO's operational efficiency, Mwila.** Zambia's mobile money ecosystem — MTN MoMo and Airtel Money — covers over 60% of the adult population. Building on top of this infrastructure, rather than competing with it, is the smartest move.\n\n**MTN MoMo Business API Integration for ZILIKO:**\nMTN Zambia offers a Business API that allows you to: bulk disburse loans directly to client wallets, collect repayments via push USSD prompts, check wallet balances, and generate transaction reports. The API documentation is available through MTN Business Zambia. You will need a Business MoMo account, a sandbox API key for testing, and then a production key after compliance review.\n\n**Airtel Money Business API** operates similarly. Given that your clients may use either network, ZILIKO should integrate both — build an abstraction layer in your backend that routes disbursements to whichever network the client uses.\n\n**The disbursement flow for ZILIKO should be:**\nLoan approved in Branch Manager app → Firebase Realtime Database updates → Webhook triggers disbursement API call → MTN/Airtel API disburses to client wallet → Confirmation pushed back to Firebase → Field Officer app shows "Disbursed" status in real-time. This entire flow can be automated and should take under 5 minutes from approval to client receiving funds.\n\n**For repayments:** Send automated USSD reminders 3 days before due date, 1 day before, and on the due date. Clients pay via their MoMo wallet. Payments reconcile automatically against your loan ledger via the API webhook.\n\nWhich mobile money provider does the majority of ZILIKO's current client base use? That determines which API integration to prioritize first.` },
+
+  { keys:['firebase','app','system','software','database','tech','platform','realtime','netlify','dashboard','code','build'],
+    r:`**Your technology architecture — Firebase Realtime Database with Netlify-hosted apps — is genuinely well-suited for ZILIKO's stage, Mwila.** Let me give you the full picture of how to maximize what you have.\n\n**Firebase Realtime Database strengths for MFI:**\n- Real-time sync across Field Officer app, Branch Manager app, and Command Centre means data is always current — no end-of-day batch updates\n- Offline capability is critical for field officers in areas with poor connectivity — Firebase's offline persistence writes to local cache and syncs when connectivity returns\n- Security rules allow you to control exactly what each user role (field officer, branch manager, CEO) can read and write\n\n**Architecture recommendation for ZILIKO:**\n```\nFirebase Auth → User roles (field_officer, branch_manager, admin)\nFirebase Realtime DB → clients/{clientId}, loans/{loanId}, repayments/{repaymentId}\nNetlify Functions → API proxy layer (for MoMo integration, AI features like ZARA)\nFirebase Storage → Client photos, KYC documents\nFirebase Analytics → App usage tracking\n```\n\n**ZARA AI Advisor (your Netlify function):** The architecture is correct — Netlify serverless function proxies calls to Anthropic's API with your API key stored as a Netlify environment variable (never in the frontend code). The function receives the user's question, constructs the API call, and returns the response. This is exactly how production AI-powered tools work.\n\n**Loan Management System (LMS):** At your current stage, Firebase can serve as your LMS if well-structured. As you approach 1,000+ active loans, consider purpose-built MFI LMS options like Mambu, Musoni, or Temenos Microfinance — but Firebase is viable until then.\n\nWhat is the current active loan count in ZILIKO's portfolio, and is the Firebase structure already live with real data?` },
+
+  { keys:['credit score','score','assess','risk','data','alternative','ai','algorithm','decision','automat'],
+    r:`**Digital credit scoring using alternative data is where ZILIKO can leapfrog traditional MFI credit assessment, Mwila.** The conventional approach — interviewing clients, visiting businesses, manual cash flow analysis — is expensive and slow. The next generation of MFI credit assessment combines this with data-driven signals.\n\n**Alternative data sources available in Zambia for credit scoring:**\n- **Mobile money transaction history:** Payment regularity, average balance, transaction frequency, and merchant payment patterns are powerful predictors of creditworthiness. MTN and Airtel can provide this data with client consent.\n- **Airtime purchase frequency:** Regular small airtime purchases signal consistent income. Irregular patterns signal instability.\n- **Mobile phone usage patterns:** Call frequency, network quality, geographic consistency — all available through GSMA-approved data partnerships.\n- **Utility payment history:** ZESCO electricity payment regularity is an excellent creditworthiness proxy for clients with formal addresses.\n- **ZILIKO repayment history:** Build your own internal credit bureau from Day 1 — every loan, every repayment, every missed payment. This proprietary data becomes a competitive moat.\n\n**Building a simple scoring model for ZILIKO:**\nStart with a scorecard — assign points for: years in business (+10), prior ZILIKO loan repaid on time (+20), mobile money active account (+10), ZESCO account in good standing (+10), business premises visited and verified (+15), character reference from known community member (+10). Total score determines loan eligibility and maximum amount.\n\n**AI credit scoring:** As your dataset grows (500+ loan histories), you can train a machine learning model on your own repayment data to predict default probability. This is achievable with Python/scikit-learn and your Firebase data export.\n\nHow many completed loan cycles does ZILIKO have in your database? That determines when AI-based scoring becomes viable.` },
+
+  { keys:['security','data','protect','privacy','hack','safe','comply','gdpr','regulation','kyc','aml','document'],
+    r:`**Data security for a financial institution is not optional, Mwila — it is a regulatory requirement and a trust foundation.** A data breach at ZILIKO would be existential. Let me walk you through what you must have in place.\n\n**Firebase Security Rules (highest priority):**\nYour Firebase Realtime Database must have security rules that enforce: (1) Only authenticated users can read or write. (2) Field officers can only access their own client records. (3) Branch managers access all records within their branch. (4) Admins have global read/write. Never leave your Firebase database in "test mode" (open access) in production — this is a critical vulnerability.\n\n**KYC/AML compliance for Zambia:**\nThe Bank of Zambia requires MFIs to conduct Know Your Customer (KYC) checks. For every client, ZILIKO must collect and store: National Registration Card (NRC) copy, proof of address, and business registration (if applicable). Store these documents in Firebase Storage with encryption. Access should be logged and restricted to authorized personnel only.\n\n**Data Protection Act (Zambia 2021):**\nZambia's Data Protection Act requires: explicit client consent for data collection, right to access their data, and data breach notification within 72 hours. Your client onboarding process must include a data consent form. Ensure your app privacy policy is compliant.\n\n**HTTPS everywhere:** All Netlify-hosted apps are automatically HTTPS. Ensure all API calls (to Firebase, to MTN/Airtel MoMo, to Anthropic) go over HTTPS only. Never transmit client financial data over HTTP.\n\nHas ZILIKO conducted a data security audit, and are your Firebase security rules currently in production mode with proper role-based access control?` }
+],
+
+coach: [
+  { keys:['leader','leadership','skill','develop','grow','learn','improve','mindset','ceo','founder','execut'],
+    r:`**Mwila, the leader you are today built ZILIKO to where it is. The leader you need to become will take it to where you want it to go.** These are two different people, and the gap between them is the work.\n\nAt your stage — founding CEO of a growing MFI — the most critical leadership shift is from **doing to enabling.** Early-stage founders survive by being the best at everything: best loan assessor, best at client relationships, best at problem-solving. Scaling founders must become the best at creating systems, developing people, and making decisions with incomplete information.\n\n**The three leadership capabilities that will determine ZILIKO's ceiling:**\n\n1. **Strategic clarity:** Can you articulate ZILIKO's strategy in one sentence that every staff member understands and can act on? If your team cannot explain ZILIKO's strategy, they cannot execute it.\n\n2. **People development:** Are you intentionally developing the next generation of ZILIKO leaders from within your team? The best leaders make themselves unnecessary by making others excellent.\n\n3. **Decision quality under pressure:** Can you make sound decisions when you are tired, under financial pressure, and receiving conflicting advice? This is the real test of executive maturity, and it is a skill that can be built through deliberate practice and reflection.\n\nThree questions for you to sit with this week: What is one decision you made in the last month that you would make differently with hindsight? Who on your team is ready for more responsibility than you are currently giving them? What would ZILIKO look like in 90 days if you stopped doing the three things that only you currently do?` },
+
+  { keys:['stress','pressure','burnout','tire','overwhelm','anxious','worry','mental','health','balance','hard','difficult','tough'],
+    r:`**What you are feeling is real, Mwila, and it is shared by virtually every founder who is building something meaningful.** The isolation of leadership — the weight of decisions that affect your staff, your clients, and your family — is one of the least-discussed aspects of entrepreneurship. Let me be honest with you.\n\nFounder burnout is one of the top reasons promising African businesses stall. Not bad market conditions, not lack of capital — but the founder running on empty for too long. Your capacity to lead ZILIKO is ZILIKO's most critical resource. Protecting it is not selfishness — it is strategic responsibility.\n\n**Practical resilience practices that actually work for CEOs:**\n\n*Daily:* A 15-minute morning ritual before checking your phone — reflection, prayer, or simply quiet. This is not wasted time; it is investment in decision quality for the day. Write down the three most important things to accomplish today. Only three. Everything else is secondary.\n\n*Weekly:* One full hour with no phones, no staff, just thinking. Ask yourself: "What is working? What is not? What must I change?" Some of your best strategic insights will come from this space.\n\n*Monthly:* Seek peer connection with other entrepreneurs and MFI leaders. AMIZ (Association of Microfinance Institutions of Zambia) convenes MFI leaders regularly. Being in a room with people who understand your specific challenges — who can say "I went through that too" — is enormously valuable.\n\nWhat is the aspect of running ZILIKO right now that consumes the most mental energy? Let's start there.` },
+
+  { keys:['delegate','trust','team','let go','control','hire','empower','manage','staff','people','hand over'],
+    r:`**This is the hardest leadership transition for any founder, Mwila — and the most important one you will ever make.** The impulse to control everything comes from care and competence: you built ZILIKO, you know it best, and you are afraid that others will not do things to your standard. That fear is understandable. It is also, past a certain point, a ceiling on ZILIKO's growth.\n\n**The delegation framework I use:**\n\n*Step 1 — Identify what only you can do.* For ZILIKO, this is probably: external stakeholder relationships (DFIs, regulators, major clients), final strategic decisions, and culture stewardship. Everything else is potentially delegatable.\n\n*Step 2 — Identify who on your team has the highest potential.* Not just who is performing well now, but who is hungry to grow, who asks good questions, who takes initiative without being asked. These are your future branch managers and operational leaders.\n\n*Step 3 — Delegate with clarity, not abdication.* Delegation fails when founders hand over a task with no clarity on outcomes, authority, or check-in rhythm. Successful delegation sounds like: "I need you to own the Copperbelt branch opening. Your success metrics are: operational by Month X, first disbursements by Month Y, PAR below 5% in Month 3. You have the authority to hire up to 3 staff. Let's meet weekly for 30 minutes so I can support you."\n\n*Step 4 — Tolerate imperfection.* Your delegatee will not do things exactly as you would. As long as outcomes are met, resist the urge to take back control. The imperfect decision they own is more valuable to their development — and to ZILIKO — than the perfect decision you make for them.\n\nWho is the one person on ZILIKO's current team who is most ready for significantly more responsibility? What is stopping you from giving it to them?` },
+
+  { keys:['decision','choose','option','strategy','dilemma','conflict','difficult','confus','advice','help me','what should'],
+    r:`**Decision-making is the CEO's primary product, Mwila.** Every day, ZILIKO's direction is shaped by the accumulation of hundreds of small decisions and a handful of large ones. How you make decisions determines almost everything about what ZILIKO becomes.\n\n**The decision framework I use with CEOs:**\n\n*First: Clarify the actual decision.* Most difficult "decisions" are actually poorly defined problems. Before choosing between options, ask: "What is the decision I actually need to make, and by when?" Many things that feel urgent are not actually decision-points yet.\n\n*Second: Separate reversible from irreversible decisions.* Reversible decisions (hiring a junior staff member, trying a new loan product in one branch, changing your marketing approach) should be made quickly with available information. Irreversible decisions (taking on equity investors, opening a new province, signing a 5-year lease) deserve more time, more information, and more counsel.\n\n*Third: Name the decision criteria.* Before evaluating options, write down what a good outcome looks like. What must be true for this decision to be a success in 12 months? Then evaluate your options against those criteria — not against your gut feeling in the moment.\n\n*Fourth: Make the decision and commit.* The most expensive decisions are the ones that are made slowly and executed half-heartedly. Once you have sufficient information (not perfect information — you will never have that), decide and move with full commitment.\n\n**The question I want you to answer:** What is the one decision you have been avoiding or delaying that, if made clearly, would unlock the most progress for ZILIKO right now?` }
+]
+
+};
+
+// ── ADVISORS ──
+const ADVISORS = [
+  {id:'akinwumi',emoji:'🌍',name:'Dr. Akinwumi A. Adesina',title:'African Development Finance Strategist',role:'MFI Growth · Pan-African Finance',tag:'Finance',bio:'Modelled on Africa\'s foremost development finance leader & former AfDB President. Expert in agricultural finance, African entrepreneurship, and building transformative financial institutions across the continent.',expertise:['Development Finance','Pan-African Strategy','Agricultural MFI','Institutional Building','Donor Relations']},
+  {id:'mo',emoji:'💡',name:'Mo Ibrahim Archetype',title:'African Business & Governance Expert',role:'Scaling · Governance · Ethics',tag:'Strategy',bio:'Modelled on Sudan-British billionaire Mo Ibrahim, founder of Celtel. Built a pan-African telecom empire. Expert in scaling ethical businesses across Africa and corporate governance.',expertise:['African Business Scaling','Corporate Governance','Ethics & Compliance','Board Structure','Brand Authority']},
+  {id:'grameen',emoji:'🏦',name:'Prof. Yunus Framework',title:'Microfinance Architecture Expert',role:'MFI Models · Social Impact · Lending',tag:'MFI',bio:'Drawing on Nobel Laureate Muhammad Yunus\'s intellectual legacy. Expert in group lending models, social performance management, and client-centric MFI design.',expertise:['Group Lending Models','Social Performance','Client-Centric Design','Portfolio Quality','MFI Sustainability']},
+  {id:'patrice',emoji:'⚡',name:'Patrice Motsepe Archetype',title:'African Billionaire Investor & Builder',role:'Capital Raising · Investor Relations',tag:'Investment',bio:'Modelled on South Africa\'s first black billionaire. Expert in raising capital in African markets, building institutional investor relationships, and bold transformative entrepreneurship.',expertise:['Capital Raising','Investor Relations','Financial Structuring','Equity vs Debt','African Capital Markets']},
+  {id:'ops',emoji:'⚙️',name:'Jacqueline Novogratz Archetype',title:'Patient Capital & Impact MFI Coach',role:'Operations · Impact · Field Execution',tag:'Operations',bio:'Modelled on Acumen founder Jacqueline Novogratz. Expert in ground-level MFI operations, field officer management, last-mile delivery, and enterprises that serve the poor with dignity.',expertise:['Operations Design','Field Officer Management','Last-Mile Finance','Impact Measurement','Lean Operations']},
+  {id:'tech',emoji:'📱',name:'Digital Finance Architect',title:'Fintech & MFI Technology Strategist',role:'Tech Stack · Mobile Money · AI & Data',tag:'Fintech',bio:'Composite of world-leading MFI technology experts. Specialist in fintech infrastructure for African MFIs — mobile money integration, loan management systems, real-time dashboards, and digital credit scoring.',expertise:['LMS Architecture','Mobile Money (MTN/Airtel)','Digital Credit Scoring','Firebase/Cloud','AI in Finance']},
+  {id:'coach',emoji:'🎯',name:'Marshall Goldsmith Framework',title:'Executive Coach & Founder Mindset',role:'Leadership · Mindset · Team Building',tag:'Coaching',bio:'Drawing on the world\'s #1 executive coaching methodology. Specialist in founder psychology, CEO leadership, high-performance teams in African startups, and building world-class institutions.',expertise:['Founder Mindset','Executive Presence','Team Architecture','Decision-Making','Resilience']}
+];
+
+const SUGGESTIONS = {
+  akinwumi:['🌍 How should ZILIKO approach development finance institutions for funding?','📊 What is the right capital structure for a Zambian MFI at our stage?','🚀 How do we position ZILIKO to expand beyond Zambia into other African markets?'],
+  mo:['🏛️ What governance structure should ZILIKO establish as we scale?','⚠️ What strategic risks am I missing as a Zambian MFI founder?','🎯 How do we build a brand synonymous with trust in Zambia?'],
+  grameen:['📋 Should ZILIKO use group lending or individual lending models?','📉 How do we keep our Portfolio at Risk (PAR) below 5% as we scale?','💚 How do we measure and communicate our social impact?'],
+  patrice:['💰 What investors should ZILIKO target and how do we approach them?','📈 How do we increase ZILIKO\'s valuation before our next raise?','🤝 Should we take equity investment or stick to debt financing right now?'],
+  ops:['👥 How should we structure and incentivize our field officer team?','🗺️ What\'s the right branch expansion strategy for 5 provinces in Zambia?','📋 What KPIs should every branch manager track daily?'],
+  tech:['🔧 How do we integrate MTN MoMo and Airtel Money into ZILIKO?','📱 What\'s the best loan management system for a Zambian MFI at our scale?','🤖 How can we use AI and alternative data for credit scoring in Zambia?'],
+  coach:['🎯 What leadership skills do I need most urgently as founder-CEO?','😰 How do I manage the stress of building a fintech institution in Zambia?','👑 How do I start delegating and build a team that operates without me?']
+};
+
+// ── SMART MATCHING ──
+function findResponse(advisorId, question) {
+  const q = question.toLowerCase();
+  const entries = KB[advisorId] || [];
+  let best = null, bestScore = 0;
+  for (const entry of entries) {
+    let score = 0;
+    for (const k of entry.keys) {
+      if (q.includes(k)) score += k.split(' ').length > 1 ? 3 : 1;
+    }
+    if (score > bestScore) { bestScore = score; best = entry; }
+  }
+  if (best && bestScore > 0) return best.r;
+  // Fallback generic response
+  return generateFallback(advisorId, question);
+}
+
+function generateFallback(id, q) {
+  const fallbacks = {
+    akinwumi: `**Mwila, that is an important question for ZILIKO's development.** Let me frame it from a development finance perspective.\n\nThe foundation of everything you are building at ZILIKO must rest on three pillars: **institutional credibility** (strong governance, audited financials, BoZ compliance), **operational excellence** (PAR below 5%, field systems that work without you watching), and **strategic positioning** (a clear value proposition that separates ZILIKO from every other lender in your market).\n\nFor the specific question you are asking, I would encourage you to connect with FSD Zambia and AMIZ — the Association of Microfinance Institutions of Zambia. These institutions have resources, networks, and knowledge specifically designed to help Zambian MFIs like ZILIKO navigate exactly these challenges.\n\nWhat aspect of ZILIKO's development would you like to explore more deeply — capital structure, expansion strategy, or institutional building?`,
+    mo: `**Let me give you the unvarnished answer, Mwila.** In my experience building businesses across Africa, the question you are asking points to something deeper than the surface issue.\n\nMost challenges that growing businesses face come back to one of three root causes: unclear strategy (the team doesn't know where you're going), weak systems (decisions depend on one person rather than documented processes), or governance gaps (accountability is informal rather than structural).\n\nBefore I can give you a sharp answer, I need you to be honest with yourself: which of these three is the real issue underneath your question? Because addressing the symptom without the root cause is expensive and temporary.\n\nWhat is the specific outcome you are trying to achieve in the next 90 days for ZILIKO?`,
+    grameen: `**That is a question that gets to the heart of sound MFI practice, Mwila.** Let me give you the principles-based answer.\n\nEvery major decision in an MFI must be evaluated against two criteria: does it serve the client's genuine interest, and does it serve the institution's long-term sustainability? These two are not in conflict — they are mutually reinforcing. An MFI that serves clients poorly will eventually fail financially. An MFI that is financially unsustainable cannot serve clients at all.\n\nThe global MFI literature — from Grameen, BRAC, BancoSol, and LAPO — gives us decades of evidence on what works. The key is adapting those lessons to ZILIKO's specific Zambian context, client profile, and stage of development.\n\nWhat specific aspect of ZILIKO's lending operations or client service would you like to explore?`,
+    patrice: `**The answer to your question depends entirely on where ZILIKO sits in its financial maturity journey, Mwila.** Let me ask you the question I always ask founders: what does your balance sheet tell you right now?\n\nCapital decisions — whether about funding, investment, expansion, or product development — must always be anchored in financial reality, not aspiration. Aspiration is important. It is what got you to where you are. But capital allocation requires clear eyes about what the numbers actually say.\n\nIf ZILIKO has clean financials, a growing portfolio, and PAR below 10%, many doors are open to you. If any of those conditions are not yet met, the priority is clear: fix the fundamentals first, then pursue capital.\n\nWhat does ZILIKO's current financial position look like — portfolio size, OSS ratio, and PAR30?`,
+    ops: `**Operations is where strategy becomes reality or falls apart, Mwila.** Whatever question you are working through, the operational lens asks: who is responsible, what is the process, and how do we know it is working?\n\nThe best-designed MFI in theory can fail in practice if the field execution is weak. And conversely, an MFI with a modest strategy but exceptional operational discipline can outperform more sophisticated competitors.\n\nFor ZILIKO specifically, I would encourage you to look at your operations through the eyes of your newest loan officer. What does their day actually look like? Do they know exactly what to do when a client misses a first payment? Do they have the tools and authority to serve clients well? The answers to those questions will tell you more about ZILIKO's operational health than any dashboard.\n\nWhat specific operational challenge is ZILIKO facing right now that you would like to work through?`,
+    tech: `**Technology choices have long-term consequences that are hard to reverse, Mwila — so it is worth thinking carefully here.** Let me give you the framework I use for MFI technology decisions.\n\nEvery technology investment should be evaluated on three criteria: does it directly improve portfolio quality, client experience, or operational efficiency? Is it appropriate for ZILIKO's current stage (don't build enterprise systems for a startup portfolio)? And is it maintainable by your current or near-future team?\n\nYour Firebase + Netlify stack is well-suited for ZILIKO's growth stage. It is scalable, cost-effective, and gives you real-time data capabilities that most Zambian MFIs lack entirely. Build on that foundation deliberately.\n\nWhat specific technology challenge or decision is ZILIKO facing right now?`,
+    coach: `**That question tells me something important about where you are as a leader right now, Mwila.** The fact that you are asking it means you are already operating at a level of self-awareness that many founders never reach.\n\nLeadership development is not about adding new skills on top of who you are. It is about becoming more fully the leader that ZILIKO needs — and that process requires honest examination of what is working, what is holding you back, and what you need to let go of.\n\nI want to offer you three coaching questions to sit with before we go deeper: What would you do differently in the last 30 days if you had known then what you know now? What is the one conversation you have been avoiding that, if you had it, would unlock significant progress? And what does "success" look like for you personally — not for ZILIKO, but for Mwila — in 5 years?\n\nTake your time with those. Which one feels most alive for you right now?`
+  };
+  return fallbacks[id] || fallbacks['akinwumi'];
+}
+
+// ── STATE ──
+let activeAdvisor = ADVISORS[0];
+
+// ── RENDER ──
+function renderList(){
+  document.getElementById('boardList').innerHTML = ADVISORS.map(a=>`
+    <div class="acard ${a.id===activeAdvisor.id?'on':''}" onclick="selectAdvisor('${a.id}')">
+      <div class="avw">
+        <div class="av">${avHtml(a)}</div>
+        <div class="avbtn" onclick="triggerUpload('${a.id}')" title="Upload photo">📷</div>
+        <input type="file" class="afi" id="afi_${a.id}" accept="image/*" onchange="handlePhoto(event,'${a.id}')">
+      </div>
+      <div class="ainfo">
+        <div class="aname">${a.name}</div>
+        <div class="arole">${a.role}</div>
+      </div>
+      <div class="atag">${a.tag}</div>
+    </div>`).join('');
+}
+
+function renderHeader(){
+  const a=activeAdvisor;
+  document.getElementById('activeHeader').innerHTML=`
+    <div class="bigavw">
+      <div class="bigav">${avHtml(a)}</div>
+      <div class="ondot"></div>
+    </div>
+    <div class="ameta">
+      <h2>${a.name}</h2>
+      <div class="atitle">${a.title}</div>
+      <div class="abio">${a.bio}</div>
+      <div class="chips">${a.expertise.map(e=>`<span class="chip">${e}</span>`).join('')}</div>
+    </div>`;
+}
+
+function renderIntro(){
+  const a=activeAdvisor;
+  const p=photos[a.id];
+  const icon=p?`<img src="${p}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--brd2)">`:`<span style="font-size:40px">${a.emoji}</span>`;
+  document.getElementById('chatMsgs').innerHTML=`
+    <div class="intro-msg">
+      <div class="intro-icon">${icon}</div>
+      <h3>In Session with ${a.name}</h3>
+      <p>Your ${a.title} is ready. Ask anything about ZILIKO's strategy, funding, operations, or your journey as a founder-CEO building Zambia's finest MFI.</p>
+      <div class="sqs">${(SUGGESTIONS[a.id]||[]).map(q=>`<button class="sq" onclick="askSuggested(this)">${q}</button>`).join('')}</div>
+    </div>`;
+}
+
+function selectAdvisor(id){
+  activeAdvisor=ADVISORS.find(a=>a.id===id);
+  renderList(); renderHeader(); renderIntro();
+}
+
+function askSuggested(btn){
+  document.getElementById('userInput').value=btn.innerText.replace(/^[\S]+\s/,'');
+  sendMessage();
+}
+
+function fmtText(t){
+  return t
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/```([\s\S]*?)```/g,'<pre style="background:var(--bp);border:1px solid var(--brd2);border-radius:6px;padding:10px 13px;font-family:\'JetBrains Mono\',monospace;font-size:11px;overflow-x:auto;margin:8px 0">$1</pre>')
+    .replace(/\n\n/g,'</p><p style="margin-top:9px">')
+    .replace(/\n/g,'<br>');
+}
+
+function appendMsg(role, content, name, a){
+  const box=document.getElementById('chatMsgs');
+  box.querySelector('.intro-msg')?.remove();
+  const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  const div=document.createElement('div');
+  div.className=`msg ${role}`;
+  const avH=role==='user'?'M':avHtml(a||activeAdvisor);
+  div.innerHTML=`
+    <div class="mav">${avH}</div>
+    <div class="mbody">
+      <div class="mmeta"><span class="msender">${name}</span><span class="mtime">${t}</span></div>
+      <div class="mbbl">${fmtText(content)}</div>
+    </div>`;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+
+function showTyping(){
+  const box=document.getElementById('chatMsgs');
+  const d=document.createElement('div');
+  d.id='typing';d.className='typing-msg';
+  d.innerHTML=`<div class="mav">${avHtml(activeAdvisor)}</div><div class="typing-bbl"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+
+function hideTyping(){document.getElementById('typing')?.remove();}
+
+function sendMessage(){
+  const inp=document.getElementById('userInput');
+  const q=inp.value.trim();
+  if(!q) return;
+  inp.value='';inp.style.height='auto';
+
+  const snap=activeAdvisor;
+  appendMsg('user',q,'Mwila',null);
+  showTyping();
+
+  // Simulate thinking time (800–1600ms) then show response
+  const delay=800+Math.random()*800;
+  setTimeout(()=>{
+    hideTyping();
+    const reply=findResponse(snap.id,q);
+    appendMsg('',reply,snap.name,snap);
+  },delay);
+}
+
+// ── EVENTS ──
+document.getElementById('userInput').addEventListener('input',function(){
+  this.style.height='auto';
+  this.style.height=Math.min(this.scrollHeight,110)+'px';
+});
+document.getElementById('userInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
+});
+
+// ── INIT ──
+renderList(); renderHeader(); renderIntro();
+</script>
+</body>
+</html>
